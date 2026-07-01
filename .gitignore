@@ -18,6 +18,9 @@ build/
 *.iml
 .vscode/
 
+# Tooling
+.claude/
+
 # OS
 .DS_Store
 
