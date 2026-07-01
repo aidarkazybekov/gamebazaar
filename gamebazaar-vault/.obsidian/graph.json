@@ -1,0 +1,107 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": false,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "tag:#moc",
+      "color": {
+        "a": 1,
+        "rgb": 16755200
+      }
+    },
+    {
+      "query": "path:01-Project",
+      "color": {
+        "a": 1,
+        "rgb": 5614335
+      }
+    },
+    {
+      "query": "path:02-Architecture",
+      "color": {
+        "a": 1,
+        "rgb": 16729156
+      }
+    },
+    {
+      "query": "path:03-Features",
+      "color": {
+        "a": 1,
+        "rgb": 5635925
+      }
+    },
+    {
+      "query": "path:04-Database",
+      "color": {
+        "a": 1,
+        "rgb": 8388608
+      }
+    },
+    {
+      "query": "path:05-API",
+      "color": {
+        "a": 1,
+        "rgb": 65535
+      }
+    },
+    {
+      "query": "path:06-Learning-Platform",
+      "color": {
+        "a": 1,
+        "rgb": 16776960
+      }
+    },
+    {
+      "query": "path:07-Research",
+      "color": {
+        "a": 1,
+        "rgb": 10040217
+      }
+    },
+    {
+      "query": "path:08-Investor",
+      "color": {
+        "a": 1,
+        "rgb": 11184810
+      }
+    },
+    {
+      "query": "path:10-Concepts",
+      "color": {
+        "a": 1,
+        "rgb": 16777045
+      }
+    },
+    {
+      "query": "path:conversations",
+      "color": {
+        "a": 1,
+        "rgb": 39168
+      }
+    },
+    {
+      "query": "path:09-Sessions",
+      "color": {
+        "a": 1,
+        "rgb": 16750848
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": -1.5,
+  "nodeSizeMultiplier": 1.2,
+  "lineSizeMultiplier": 0.6,
+  "collapse-forces": false,
+  "centerStrength": 0.4,
+  "repelStrength": 13,
+  "linkStrength": 0.8,
+  "linkDistance": 300,
+  "scale": 0.1728065348612397,
+  "close": true
+}
