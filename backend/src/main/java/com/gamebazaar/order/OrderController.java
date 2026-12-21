@@ -19,13 +19,13 @@ public class OrderController {
     private final OrderService service;
 
     @GetMapping
-    public List<OrderResponse> all() {
-        return service.all().stream().map(OrderResponse::from).toList();
+    public List<OrderResponse> mine(@AuthenticationPrincipal User user) {
+        return service.forUser(user).stream().map(OrderResponse::from).toList();
     }
 
     @GetMapping("/{id}")
-    public OrderResponse get(@PathVariable Long id) {
-        return OrderResponse.from(service.get(id));
+    public OrderResponse get(@PathVariable Long id, @AuthenticationPrincipal User user) {
+        return OrderResponse.from(service.get(id, user));
     }
 
     @PostMapping

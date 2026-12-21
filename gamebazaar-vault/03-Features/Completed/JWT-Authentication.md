@@ -23,9 +23,9 @@
 ### Backend
 - [x] Зависимости: `spring-boot-starter-security`, `jjwt-api/impl/jackson` 0.12.6
 - [x] `User.passwordHash` (BCrypt)
-- [x] `JwtService` — HS256, secret из конфига (`app.jwt.secret`, 24ч TTL); jjwt 0.12 API
+- [x] `JwtService` — HS256, secret из `JWT_SECRET`, без него — случайный на каждый старт (24ч TTL); jjwt 0.12 API
 - [x] `JwtAuthFilter` (`OncePerRequestFilter`) — токен → грузит User → `Authentication` в `SecurityContext`; principal = `User`
-- [x] `SecurityConfig` — public: `GET /api/listings|users/**`, `/api/auth/{register,login}`, `/h2-console`; остальное authenticated; STATELESS; BCrypt; CORS-бин; 401 entry point
+- [x] `SecurityConfig` — public: `GET /api/listings|users/**`, `/api/auth/{register,login}`; остальное authenticated; STATELESS; BCrypt; CORS-бин; 401 entry point
 - [x] `AuthController` — register/login/me; `@AuthenticationPrincipal User`
 - [x] Контроллеры берут продавца/покупателя из токена; `sellerId`/`buyerId` убраны из DTO
 - [x] `OrderService.advance` — проверка, что actor это покупатель или продавец (иначе 403)
