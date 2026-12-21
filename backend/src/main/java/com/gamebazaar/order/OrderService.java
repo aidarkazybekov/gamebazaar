@@ -48,24 +48,28 @@ public class OrderService {
         return orders.save(order);
     }
 
-    public List<Order> all() {
-        return orders.findAll();
+    public List<Order> forUser(User user) {
+        return orders.findByBuyerIdOrListingSellerIdOrderByCreatedAtDesc(user.getId(), user.getId());
     }
 
-    public Order get(Long id) {
-        return orders.findById(id)
+    public Order get(Long id, User user) {
+        Order order = orders.findById(id)
                 .orElseThrow(() -> new NotFoundException("Order not found: " + id));
+        if (!isBuyer(order, user) && !isSeller(order, user)) {
+            throw new ForbiddenException("You are not a party to order " + id);
+        }
+        return order;
     }
 
     /** Demo state machine. Real payments/escrow would integrate a PSP here. */
     @Transactional
     public Order advance(Long id, OrderStatus target, User actor) {
-        Order order = get(id);
+        Order order = get(id, actor);
 
-        boolean isBuyer = order.getBuyer().getId().equals(actor.getId());
-        boolean isSeller = order.getListing().getSeller().getId().equals(actor.getId());
-        if (!isBuyer && !isSeller) {
-            throw new ForbiddenException("You are not a party to order " + id);
+        boolean sellerStep = target == OrderStatus.DELIVERED;
+        if (sellerStep ? !isSeller(order, actor) : !isBuyer(order, actor)) {
+            throw new ForbiddenException("Only the " + (sellerStep ? "seller" : "buyer")
+                    + " can move an order to " + target);
         }
 
         OrderStatus current = order.getStatus();
@@ -92,5 +96,13 @@ public class OrderService {
         }
         order.setStatus(target);
         return order;
+    }
+
+    private static boolean isBuyer(Order order, User user) {
+        return order.getBuyer().getId().equals(user.getId());
+    }
+
+    private static boolean isSeller(Order order, User user) {
+        return order.getListing().getSeller().getId().equals(user.getId());
     }
 }

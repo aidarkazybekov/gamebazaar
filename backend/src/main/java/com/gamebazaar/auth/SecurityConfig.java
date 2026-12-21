@@ -30,11 +30,9 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .headers(h -> h.frameOptions(f -> f.sameOrigin())) // H2 console uses frames
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/listings/**", "/api/users/**").permitAll()
-                        .requestMatchers("/h2-console/**").permitAll()
                         // everything else (POST listings/orders, PATCH status, /api/auth/me) requires a token
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e.authenticationEntryPoint(

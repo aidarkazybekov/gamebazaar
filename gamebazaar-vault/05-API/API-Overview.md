@@ -19,9 +19,9 @@ Base URL: `http://localhost:8080/api`
 | GET | `/users/{id}/reviews` | public | отзывы о продавце |
 | POST | `/reviews` | 🔒 token | оставить отзыв `{orderId,rating,comment}` |
 | GET | `/reviews/mine` | 🔒 token | отзывы текущего пользователя |
-| GET | `/orders`, `/orders/{id}` | 🔒 token | заказы |
+| GET | `/orders`, `/orders/{id}` | 🔒 token | свои заказы (покупатель или продавец); чужой заказ → 403 |
 | POST | `/orders` | 🔒 token | создать заказ (покупатель = из токена) |
-| PATCH | `/orders/{id}/status?to=PAID_DEMO` | 🔒 token | сменить статус (только сторона заказа) |
+| PATCH | `/orders/{id}/status?to=PAID_DEMO` | 🔒 token | сменить статус: `DELIVERED` — продавец, остальное — покупатель |
 
 > 🔒 = требует `Authorization: Bearer <token>`. Источник личности — токен, не тело запроса.
 

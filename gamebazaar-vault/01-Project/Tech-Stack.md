@@ -32,7 +32,7 @@
 
 ## Ports
 
-- Backend: **8080** (`/api/**`, H2-консоль `/h2-console`)
+- Backend: **8080** (`/api/**`)
 - Frontend dev: **3000**
 - CORS: бэк разрешает origin `http://localhost:3000`
 
